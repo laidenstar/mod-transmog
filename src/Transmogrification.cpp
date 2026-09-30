@@ -487,6 +487,9 @@ void Transmogrification::AddToDatabase(Player* player, ItemTemplate const* itemT
         return;
     uint32 itemId = itemTemplate->ItemId;
     WorldSession* session = player->GetSession();
+    // Playerbots: bots re-gear constantly; don't grow the collection table/cache for them
+    if (!session || session->IsBot())
+        return;
     uint32 accountId = session->GetAccountId();
     std::string itemName = itemTemplate->Name1;
 
